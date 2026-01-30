@@ -1,0 +1,20 @@
+# Node/Angular
+node_modules/
+dist/
+.angular/
+
+# IDE
+.vscode/
+.DS_Store
+
+# Backend uploads (user photos)
+backend/uploads/
+
+# Logs and environment
+*.log
+.env
+.env.local
+
+# Build artifacts
+.tmp/
+
