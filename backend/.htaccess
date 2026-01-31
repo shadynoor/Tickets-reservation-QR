@@ -1,4 +1,12 @@
 RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
+
+# Explicit base when API is deployed as /api
+RewriteBase /api/
+
+# Serve existing files and directories directly (e.g., uploads)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Send everything else to PHP router
 RewriteRule ^ index.php [QSA,L]
